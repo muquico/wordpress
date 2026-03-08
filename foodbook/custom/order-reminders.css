@@ -1,0 +1,913 @@
+/**
+ * Order Reminders System Styles
+ * 
+ * @version 1.0.0
+ */
+
+/* ========================================
+   MODAL HEADER ALIGNMENT FIX
+   ======================================== */
+
+/* Header styles are defined in custom.css and branch-manager-modern.css
+   Do not override here to avoid conflicts */
+
+/* Header element styles are defined in custom.css and branch-manager-modern.css
+   Only reminder-specific overrides below */
+
+/* ========================================
+   COMPACT COPY NOTIFICATION
+   ======================================== */
+
+.fb-copy-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 10px 16px;
+    background: rgba(34, 197, 94, 0.95);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 999999;
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: auto;
+    width: auto;
+    white-space: nowrap;
+}
+
+.fb-copy-toast.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ========================================
+   REMINDER BUTTON & CONTAINER
+   ======================================== */
+
+.fbm-reminder-container {
+    position: relative;
+    display: inline-block;
+    margin-left: 20px;
+}
+
+/* Reminder Button - Icon only with white color on dark header */
+/* Maximum specificity to override any conflicting styles - ONLY inside order modal */
+.fb_popup_modal button.fbm-reminder-btn,
+.fb_popup_modal .fbm-header-actions button.fbm-reminder-btn,
+.fb_popup_modal .fbm-modal-container button.fbm-reminder-btn,
+.fb_popup_modal .fbm-modal-container .fbm-header-actions button.fbm-reminder-btn,
+.fb_popup_modal button.fbm-btn.fbm-btn-icon.fbm-reminder-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    color: #ffffff !important;
+    transition: all 0.2s ease !important;
+    position: relative !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+.fb_popup_modal button.fbm-reminder-btn:hover,
+.fb_popup_modal .fbm-header-actions button.fbm-reminder-btn:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.fb_popup_modal button.fbm-reminder-btn svg,
+.fb_popup_modal .fbm-header-actions button.fbm-reminder-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: #ffffff !important;
+    color: #ffffff !important;
+    flex-shrink: 0 !important;
+}
+
+/* Active reminder state - ONLY inside order modal */
+.fb_popup_modal button.fbm-reminder-btn.fbm-reminder-active {
+    background: #ff9800 !important;
+    border-color: #ff9800 !important;
+}
+
+.fb_popup_modal button.fbm-reminder-btn.fbm-reminder-active svg {
+    animation: pulse-reminder 2s ease-in-out infinite;
+}
+
+
+/* Ensure dropdown is not clipped by modal overflow - ONLY inside order modal */
+.fb_popup_modal .fbm-modal-container,
+.fb_popup_modal .fb_modal_content,
+.fb_popup_modal .fbm-header,
+.fb_popup_modal .fbm-header-actions,
+.fb_popup_modal .print-btn-area {
+    overflow: visible !important;
+}
+
+/* Active reminder state - Additional styles - ONLY inside order modal */
+.fb_popup_modal .fbm-header-actions button.fbm-reminder-btn.fbm-reminder-active,
+.fb_popup_modal button.fbm-btn.fbm-btn-icon.fbm-reminder-active {
+    color: #ff9800 !important;
+    opacity: 1 !important;
+}
+
+.fb_popup_modal .fbm-header-actions button.fbm-reminder-btn.fbm-reminder-active svg,
+.fb_popup_modal button.fbm-btn.fbm-btn-icon.fbm-reminder-active svg {
+    animation: pulse-reminder 2s ease-in-out infinite;
+}
+
+@keyframes pulse-reminder {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+}
+
+/* ========================================
+   BADGE CONTADOR
+   ======================================== */
+
+.fbm-reminder-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 2px 6px;
+    background: #ff5722 !important;
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 16px !important;
+    text-align: center;
+    border-radius: 10px;
+    border: 2px solid #1e293b;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    animation: badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ========================================
+   TOOLTIP
+   ======================================== */
+
+/* Hide tooltip completely by default - maximum specificity */
+.fbm-reminder-btn .fbm-tooltip,
+button.fbm-reminder-btn .fbm-tooltip,
+.fbm-header-actions .fbm-reminder-btn .fbm-tooltip,
+.fb_popup_modal .fbm-reminder-btn .fbm-tooltip,
+span.fbm-tooltip {
+    display: none !important;
+    position: absolute !important;
+    bottom: calc(100% + 8px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(4px) !important;
+    padding: 6px 12px !important;
+    background: rgba(17, 24, 39, 0.95) !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    border-radius: 6px !important;
+    white-space: nowrap !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: all 0.2s ease !important;
+    pointer-events: none !important;
+    z-index: 10000 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    max-width: 200px !important;
+    overflow: hidden !important;
+}
+
+.fbm-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: rgba(17, 24, 39, 0.95);
+}
+
+/* Show tooltip on hover for reminder button - ONLY inside order modal */
+.fb_popup_modal button.fbm-reminder-btn:hover .fbm-tooltip,
+.fb_popup_modal .fbm-header-actions button.fbm-reminder-btn:hover .fbm-tooltip,
+.fb_popup_modal .fbm-modal-container button.fbm-reminder-btn:hover .fbm-tooltip {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(-50%) translateY(0) !important;
+}
+
+/* Ensure tooltip is positioned relative to button - ONLY inside order modal */
+.fb_popup_modal .fbm-reminder-btn {
+    position: relative;
+}
+
+.fb_popup_modal .fbm-reminder-btn .fbm-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 6px 12px;
+    background: rgba(17, 24, 39, 0.95);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.fb_popup_modal .fbm-reminder-btn .fbm-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: rgba(17, 24, 39, 0.95);
+}
+
+/* ========================================
+   REMINDER DROPDOWN
+   ======================================== */
+
+/* Reminder Dropdown - High specificity to override any conflicts */
+div.fbm-reminder-dropdown,
+.fbm-reminder-container div.fbm-reminder-dropdown,
+.fb_popup_modal div.fbm-reminder-dropdown {
+    display: none;
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 0 !important;
+    left: auto !important;
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25) !important;
+    width: 320px !important;
+    min-width: 320px !important;
+    z-index: 9999999 !important;
+    overflow: visible !important;
+}
+
+/* Force all text inside dropdown to be dark */
+div.fbm-reminder-dropdown,
+div.fbm-reminder-dropdown *,
+div.fbm-reminder-dropdown span,
+div.fbm-reminder-dropdown button,
+div.fbm-reminder-dropdown div,
+div.fbm-reminder-dropdown input {
+    color: #1f2937 !important;
+}
+
+/* When dropdown is shown via JS */
+div.fbm-reminder-dropdown[style*="display: block"],
+div.fbm-reminder-dropdown[style*="display:block"],
+div.fbm-reminder-dropdown[style*="block"] {
+    display: block !important;
+}
+
+.fbm-reminder-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, var(--fb-primary, #2563eb) 0%, var(--fb-primary-dark, #1d4ed8) 100%);
+    border-bottom: none;
+    font-weight: 600;
+    font-size: 13px;
+    color: #ffffff !important;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 12px 12px 0 0;
+}
+
+.fbm-reminder-header * {
+    color: #ffffff !important;
+}
+
+.fbm-reminder-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    font-size: 18px;
+    line-height: 1;
+    color: #ffffff !important;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.fbm-reminder-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: #ffffff !important;
+}
+
+.fbm-reminder-options {
+    display: block !important;
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fbm-reminder-option {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1f2937;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+
+.fbm-reminder-option:last-child {
+    margin-bottom: 0;
+}
+
+.fbm-reminder-option:hover {
+    background: var(--fb-primary-50, #eff6ff);
+    border-color: var(--fb-primary, #2563eb);
+    color: #1f2937;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+.fbm-reminder-option svg {
+    color: #ff9800;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+}
+
+/* Custom time input */
+.fbm-reminder-custom {
+    padding: 16px 16px 16px 16px;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 0;
+    background: #f9fafb;
+    border-radius: 0 0 12px 12px;
+}
+
+.fbm-custom-time-input {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.fbm-custom-time-value {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1f2937 !important;
+    background: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.fbm-custom-time-value:focus {
+    outline: none;
+    border-color: #ff9800;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+}
+
+.fbm-custom-time-unit {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1f2937 !important;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fbm-custom-time-unit:focus {
+    outline: none;
+    border-color: #ff9800;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+}
+
+.fbm-reminder-custom-set {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px 14px;
+    background: #ff9800;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fbm-reminder-custom-set:hover {
+    background: #f57c00;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+}
+
+.fbm-reminder-custom-set svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+}
+
+.fbm-reminder-status {
+    display: block !important;
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fbm-reminder-active {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #e8f5e9;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2e7d32;
+}
+
+.fbm-reminder-active svg {
+    color: #4caf50;
+    flex-shrink: 0;
+}
+
+.fbm-reminder-cancel {
+    width: 100%;
+    padding: 9px 12px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fbm-reminder-cancel:hover {
+    background: #e53e3e;
+    border-color: #c53030;
+}
+
+/* ========================================
+   REMINDER ALERT MODAL
+   ======================================== */
+
+.fbm-reminder-alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.fbm-reminder-alert-overlay.fbm-reminder-alert-show {
+    opacity: 1;
+}
+
+.fbm-reminder-alert-modal {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.fbm-reminder-alert-show .fbm-reminder-alert-modal {
+    transform: scale(1);
+}
+
+.fbm-reminder-alert-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    color: #fff;
+    border-radius: 16px 16px 0 0;
+}
+
+.fbm-reminder-alert-header svg {
+    flex-shrink: 0;
+    animation: ring-bell 1s ease-in-out infinite;
+}
+
+@keyframes ring-bell {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    10%, 30% {
+        transform: rotate(-10deg);
+    }
+    20%, 40% {
+        transform: rotate(10deg);
+    }
+    50% {
+        transform: rotate(0deg);
+    }
+}
+
+.fbm-reminder-alert-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.fbm-reminder-alert-body {
+    padding: 20px;
+    text-align: center;
+}
+
+.fbm-reminder-alert-order {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 8px 0;
+}
+
+.fbm-reminder-alert-customer {
+    font-size: 16px;
+    color: #666;
+    margin: 0 0 4px 0;
+}
+
+.fbm-reminder-alert-total {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ff9800;
+    margin: 0 0 16px 0;
+}
+
+.fbm-reminder-alert-message {
+    font-size: 14px;
+    color: #999;
+    margin: 0;
+}
+
+.fbm-reminder-alert-actions {
+    display: flex;
+    gap: 12px;
+    padding: 0 20px 16px 20px;
+}
+
+.fbm-reminder-alert-btn {
+    flex: 1;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fbm-reminder-alert-dismiss {
+    background: #4caf50;
+    color: #fff;
+}
+
+.fbm-reminder-alert-dismiss:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.fbm-reminder-alert-snooze {
+    background: #f5f5f5;
+    color: #666;
+}
+
+.fbm-reminder-alert-snooze:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+/* ========================================
+   ORDER ROW INDICATOR
+   ======================================== */
+
+.fbm-order-reminder-active {
+    background: #fff3e0 !important;
+    border-left: 4px solid #ff9800 !important;
+}
+
+.fbm-reminder-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    background: #ff9800;
+    border-radius: 50%;
+    color: #fff;
+    animation: pulse-indicator 2s ease-in-out infinite;
+}
+
+@keyframes pulse-indicator {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(255, 152, 0, 0);
+    }
+}
+
+/* ========================================
+   NOTIFICATION TOAST
+   ======================================== */
+
+.fbm-reminder-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 20px;
+    background: #333;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 999998;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.fbm-reminder-toast-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fbm-reminder-toast-success {
+    background: #4caf50;
+}
+
+.fbm-reminder-toast-error {
+    background: #f44336;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .fbm-reminder-dropdown {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .fbm-reminder-alert-modal {
+        width: 95%;
+        max-width: none;
+    }
+
+    .fbm-reminder-alert-actions {
+        flex-direction: column;
+    }
+
+    .fbm-reminder-toast {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+/* ========================================
+   BADGE CON CONTADOR DE TIEMPO
+   ======================================== */
+
+.fbm-reminder-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: var(--fb-primary, #2563eb);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 32px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    z-index: 10;
+    animation: badge-pulse 2s ease-in-out infinite;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.5px;
+}
+
+.fbm-reminder-badge-urgent {
+    background: #ef4444;
+    animation: badge-pulse-urgent 1s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+    0%, 100% {
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+    50% {
+        box-shadow: 0 2px 12px rgba(37, 99, 235, 0.5);
+    }
+}
+
+@keyframes badge-pulse-urgent {
+    0%, 100% {
+        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 2px 16px rgba(239, 68, 68, 0.6);
+        transform: scale(1.05);
+    }
+}
+
+/* ========================================
+   ÍCONO ANIMADO EN NÚMERO DE PEDIDO
+   ======================================== */
+
+.fbm-order-clock-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    color: var(--fb-primary, #2563eb);
+    animation: clock-pulse 2s ease-in-out infinite;
+}
+
+.fbm-order-clock-icon svg {
+    display: block;
+}
+
+.fbm-clock-hand {
+    transform-origin: 12px 12px;
+    animation: clock-tick 2s linear infinite;
+}
+
+@keyframes clock-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes clock-tick {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   LISTADO DE RECORDATORIOS ACTIVOS
+   ======================================== */
+
+.fbm-active-reminders-list {
+    padding: 16px;
+    background: #ffffff;
+}
+
+.fbm-active-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fb-primary-dark, #1d4ed8);
+    margin: 0 0 12px 0;
+    padding: 0;
+}
+
+.fbm-active-reminder-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--fb-primary-50, #eff6ff);
+    border: 1px solid var(--fb-primary-200, #bfdbfe);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+}
+
+.fbm-active-reminder-item:hover {
+    background: var(--fb-primary-100, #dbeafe);
+    border-color: var(--fb-primary, #2563eb);
+    transform: translateX(-2px);
+}
+
+.fbm-active-reminder-time {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fb-primary, #2563eb);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.fbm-reminder-delete {
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fbm-reminder-delete:hover {
+    background: #fee2e2;
+    color: #ef4444;
+    transform: scale(1.1);
+}
+
+.fbm-reminder-status .fbm-reminder-cancel {
+    margin-top: 8px;
+    width: calc(100% - 32px);
+    margin-left: 16px;
+    margin-right: 16px;
+}

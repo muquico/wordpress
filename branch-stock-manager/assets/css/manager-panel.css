@@ -1,0 +1,1222 @@
+/**
+ * FoodBook Branch Stock Manager - Estilos del Panel de Gestión
+ * Diseño moderno, responsivo y optimizado para alta demanda
+ */
+
+/* ============================================
+   VARIABLES Y RESET
+   ============================================ */
+:root {
+    --fbsm-primary: #3b82f6;
+    --fbsm-primary-dark: #1d4ed8;
+    --fbsm-primary-light: #dbeafe;
+    --fbsm-success: #22c55e;
+    --fbsm-success-light: #dcfce7;
+    --fbsm-danger: #ef4444;
+    --fbsm-danger-light: #fef2f2;
+    --fbsm-warning: #f59e0b;
+    --fbsm-warning-light: #fef3c7;
+    --fbsm-gray-50: #f9fafb;
+    --fbsm-gray-100: #f3f4f6;
+    --fbsm-gray-200: #e5e7eb;
+    --fbsm-gray-300: #d1d5db;
+    --fbsm-gray-400: #9ca3af;
+    --fbsm-gray-500: #6b7280;
+    --fbsm-gray-600: #4b5563;
+    --fbsm-gray-700: #374151;
+    --fbsm-gray-800: #1f2937;
+    --fbsm-gray-900: #111827;
+    --fbsm-radius: 12px;
+    --fbsm-radius-sm: 8px;
+    --fbsm-radius-lg: 16px;
+    --fbsm-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --fbsm-shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+    --fbsm-transition: all 0.3s ease;
+}
+
+.fbsm-full-panel *,
+.fbsm-panel * {
+    box-sizing: border-box;
+}
+
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+.fbsm-full-panel {
+    min-height: 100vh;
+    background: var(--fbsm-gray-50);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+.fbsm-standalone-panel {
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.fbsm-main-header {
+    background: linear-gradient(135deg, var(--fbsm-primary-dark) 0%, var(--fbsm-primary) 100%);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--fbsm-shadow-lg);
+}
+
+.fbsm-header-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.fbsm-main-header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fbsm-logo {
+    font-size: 32px;
+}
+
+.fbsm-branch-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px 16px;
+    border-radius: 25px;
+}
+
+.fbsm-branch-icon {
+    font-size: 18px;
+}
+
+.fbsm-branch-label {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.fbsm-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.fbsm-time {
+    font-size: 18px;
+    font-weight: 600;
+    font-family: 'SF Mono', monospace;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.fbsm-back-btn {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    font-weight: 500;
+    transition: var(--fbsm-transition);
+}
+
+.fbsm-back-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================
+   SECCIÓN DE PANIC BUTTONS
+   ============================================ */
+.fbsm-panic-section {
+    padding: 24px;
+    background: white;
+    margin: 24px;
+    border-radius: var(--fbsm-radius-lg);
+    box-shadow: var(--fbsm-shadow);
+}
+
+.fbsm-section-title {
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--fbsm-gray-800);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fbsm-panic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.fbsm-panic-card {
+    background: var(--fbsm-gray-50);
+    border: 2px solid var(--fbsm-gray-200);
+    border-radius: var(--fbsm-radius);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: var(--fbsm-transition);
+}
+
+.fbsm-panic-card:hover {
+    border-color: var(--fbsm-primary);
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
+}
+
+.fbsm-panic-icon {
+    font-size: 40px;
+    flex-shrink: 0;
+}
+
+.fbsm-panic-info {
+    flex: 1;
+}
+
+.fbsm-panic-info h3 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--fbsm-gray-800);
+}
+
+.fbsm-panic-description {
+    margin: 0;
+    font-size: 13px;
+    color: var(--fbsm-gray-500);
+}
+
+/* Switch Grande */
+.fbsm-big-switch {
+    position: relative;
+    width: 100px;
+    height: 50px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: var(--fbsm-transition);
+    overflow: hidden;
+}
+
+.fbsm-big-switch.is-on {
+    background: var(--fbsm-success);
+}
+
+.fbsm-big-switch.is-off {
+    background: var(--fbsm-danger);
+}
+
+.fbsm-switch-track {
+    position: absolute;
+    inset: 0;
+}
+
+.fbsm-switch-thumb {
+    position: absolute;
+    top: 4px;
+    width: 42px;
+    height: 42px;
+    background: white;
+    border-radius: 50%;
+    transition: var(--fbsm-transition);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fbsm-big-switch.is-on .fbsm-switch-thumb {
+    left: 54px;
+}
+
+.fbsm-big-switch.is-off .fbsm-switch-thumb {
+    left: 4px;
+}
+
+.fbsm-switch-status {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Emergency Button */
+.fbsm-panic-emergency {
+    border-color: var(--fbsm-danger-light);
+    background: var(--fbsm-danger-light);
+}
+
+.fbsm-emergency-btn {
+    background: var(--fbsm-danger);
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    border-radius: var(--fbsm-radius);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--fbsm-transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.fbsm-emergency-btn:hover {
+    background: #dc2626;
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+/* ============================================
+   SECCIÓN DE PRODUCTOS
+   ============================================ */
+.fbsm-products-section {
+    padding: 24px;
+    margin: 0 24px 24px;
+    background: white;
+    border-radius: var(--fbsm-radius-lg);
+    box-shadow: var(--fbsm-shadow);
+}
+
+.fbsm-products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.fbsm-products-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Inputs y Selects */
+.fbsm-input,
+.fbsm-select {
+    padding: 10px 14px;
+    border: 2px solid var(--fbsm-gray-200);
+    border-radius: var(--fbsm-radius-sm);
+    font-size: 14px;
+    transition: var(--fbsm-transition);
+    background: white;
+}
+
+.fbsm-input:focus,
+.fbsm-select:focus {
+    outline: none;
+    border-color: var(--fbsm-primary);
+    box-shadow: 0 0 0 3px var(--fbsm-primary-light);
+}
+
+.fbsm-search-wrapper {
+    position: relative;
+}
+
+.fbsm-search-wrapper .fbsm-input {
+    padding-right: 40px;
+    min-width: 250px;
+}
+
+.fbsm-search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--fbsm-gray-400);
+}
+
+/* Botones */
+.fbsm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--fbsm-radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--fbsm-transition);
+}
+
+.fbsm-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.fbsm-btn-primary {
+    background: var(--fbsm-primary);
+    color: white;
+}
+
+.fbsm-btn-primary:hover:not(:disabled) {
+    background: var(--fbsm-primary-dark);
+}
+
+.fbsm-btn-secondary {
+    background: var(--fbsm-gray-100);
+    color: var(--fbsm-gray-700);
+}
+
+.fbsm-btn-secondary:hover:not(:disabled) {
+    background: var(--fbsm-gray-200);
+}
+
+.fbsm-btn-success {
+    background: var(--fbsm-success);
+    color: white;
+}
+
+.fbsm-btn-success:hover:not(:disabled) {
+    background: #16a34a;
+}
+
+.fbsm-btn-danger {
+    background: var(--fbsm-danger);
+    color: white;
+}
+
+.fbsm-btn-danger:hover:not(:disabled) {
+    background: #dc2626;
+}
+
+.fbsm-btn-sm {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.fbsm-btn-icon {
+    padding: 10px;
+    font-size: 18px;
+}
+
+/* Bulk Actions Bar */
+.fbsm-bulk-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 16px;
+    background: var(--fbsm-gray-50);
+    border-radius: var(--fbsm-radius-sm);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.fbsm-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fbsm-gray-700);
+}
+
+.fbsm-checkbox-wrapper input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--fbsm-primary);
+}
+
+.fbsm-bulk-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.fbsm-products-stats {
+    margin-left: auto;
+    display: flex;
+    gap: 16px;
+}
+
+.fbsm-stat {
+    font-size: 13px;
+    color: var(--fbsm-gray-600);
+}
+
+.fbsm-stat strong {
+    font-size: 16px;
+    margin-right: 4px;
+}
+
+.fbsm-stat-green strong {
+    color: var(--fbsm-success);
+}
+
+.fbsm-stat-red strong {
+    color: var(--fbsm-danger);
+}
+
+/* ============================================
+   GRID DE PRODUCTOS
+   ============================================ */
+.fbsm-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    min-height: 200px;
+}
+
+/* Product Card */
+.fbsm-product-card {
+    background: white;
+    border: 2px solid var(--fbsm-gray-200);
+    border-radius: var(--fbsm-radius);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: var(--fbsm-transition);
+    position: relative;
+}
+
+.fbsm-product-card:hover {
+    border-color: var(--fbsm-primary);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+}
+
+.fbsm-product-card.is-unavailable {
+    background: var(--fbsm-gray-50);
+    opacity: 0.7;
+}
+
+.fbsm-product-card.is-unavailable:hover {
+    opacity: 1;
+}
+
+.fbsm-product-checkbox {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+
+.fbsm-product-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--fbsm-primary);
+}
+
+.fbsm-product-img {
+    width: 70px;
+    height: 70px;
+    border-radius: var(--fbsm-radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+    margin-left: 20px;
+}
+
+.fbsm-product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.fbsm-product-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fbsm-gray-800);
+    margin: 0 0 4px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fbsm-product-price {
+    font-size: 13px;
+    color: var(--fbsm-gray-500);
+    margin: 0;
+}
+
+.fbsm-product-status-badge {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-top: 6px;
+    display: inline-block;
+}
+
+.fbsm-product-status-badge.available {
+    background: var(--fbsm-success-light);
+    color: var(--fbsm-success);
+}
+
+.fbsm-product-status-badge.unavailable {
+    background: var(--fbsm-danger-light);
+    color: var(--fbsm-danger);
+}
+
+/* Product Toggle */
+.fbsm-product-toggle {
+    width: 56px;
+    height: 30px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: var(--fbsm-transition);
+    flex-shrink: 0;
+}
+
+.fbsm-product-toggle.is-available {
+    background: var(--fbsm-success);
+}
+
+.fbsm-product-toggle.is-unavailable {
+    background: var(--fbsm-danger);
+}
+
+.fbsm-product-toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: white;
+    transition: var(--fbsm-transition);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.fbsm-product-toggle.is-available::after {
+    left: 29px;
+}
+
+.fbsm-product-toggle.is-unavailable::after {
+    left: 3px;
+}
+
+/* ============================================
+   LOADING
+   ============================================ */
+.fbsm-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    color: var(--fbsm-gray-500);
+    grid-column: 1 / -1;
+}
+
+.fbsm-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--fbsm-gray-200);
+    border-top-color: var(--fbsm-primary);
+    border-radius: 50%;
+    animation: fbsm-spin 0.8s linear infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes fbsm-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+.fbsm-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--fbsm-transition);
+    padding: 20px;
+}
+
+.fbsm-modal-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.fbsm-modal {
+    background: white;
+    border-radius: var(--fbsm-radius-lg);
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow: hidden;
+    transform: scale(0.95);
+    transition: var(--fbsm-transition);
+}
+
+.fbsm-modal-overlay.is-visible .fbsm-modal {
+    transform: scale(1);
+}
+
+.fbsm-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--fbsm-gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fbsm-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--fbsm-gray-800);
+}
+
+.fbsm-modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--fbsm-gray-400);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+}
+
+.fbsm-modal-close:hover {
+    color: var(--fbsm-gray-600);
+}
+
+.fbsm-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    max-height: 60vh;
+}
+
+.fbsm-modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--fbsm-gray-200);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Modal: Opciones de deshabilitación */
+.fbsm-disable-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fbsm-radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 2px solid var(--fbsm-gray-200);
+    border-radius: var(--fbsm-radius-sm);
+    cursor: pointer;
+    transition: var(--fbsm-transition);
+}
+
+.fbsm-radio-option:hover {
+    border-color: var(--fbsm-primary-light);
+    background: var(--fbsm-gray-50);
+}
+
+.fbsm-radio-option input[type="radio"] {
+    margin-top: 4px;
+    accent-color: var(--fbsm-primary);
+}
+
+.fbsm-radio-label strong {
+    display: block;
+    color: var(--fbsm-gray-800);
+    margin-bottom: 4px;
+}
+
+.fbsm-radio-label small {
+    color: var(--fbsm-gray-500);
+    font-size: 13px;
+}
+
+.fbsm-time-picker {
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--fbsm-gray-50);
+    border-radius: var(--fbsm-radius-sm);
+}
+
+.fbsm-time-picker label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fbsm-gray-700);
+    margin-bottom: 8px;
+}
+
+.fbsm-time-picker input[type="time"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--fbsm-gray-200);
+    border-radius: var(--fbsm-radius-sm);
+    font-size: 16px;
+}
+
+/* ============================================
+   TOAST NOTIFICATIONS
+   ============================================ */
+.fbsm-toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fbsm-toast {
+    padding: 14px 20px;
+    border-radius: var(--fbsm-radius-sm);
+    color: white;
+    font-weight: 500;
+    box-shadow: var(--fbsm-shadow-lg);
+    animation: fbsm-toast-in 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fbsm-toast.success {
+    background: var(--fbsm-success);
+}
+
+.fbsm-toast.error {
+    background: var(--fbsm-danger);
+}
+
+.fbsm-toast.warning {
+    background: var(--fbsm-warning);
+}
+
+@keyframes fbsm-toast-in {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .fbsm-main-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .fbsm-header-left {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .fbsm-main-header h1 {
+        font-size: 20px;
+    }
+
+    .fbsm-header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .fbsm-panic-section,
+    .fbsm-products-section {
+        margin: 12px;
+        padding: 16px;
+    }
+
+    .fbsm-panic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fbsm-panic-card {
+        flex-wrap: wrap;
+    }
+
+    .fbsm-panic-switch {
+        width: 100%;
+        margin-top: 12px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .fbsm-products-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fbsm-products-controls {
+        width: 100%;
+    }
+
+    .fbsm-search-wrapper .fbsm-input {
+        min-width: 100%;
+        width: 100%;
+    }
+
+    .fbsm-bulk-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fbsm-products-stats {
+        margin-left: 0;
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .fbsm-products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fbsm-toast-container {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .fbsm-toast {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   PANEL EMBEBIDO (dentro de FoodBook Manager)
+   ============================================ */
+.fbsm-panel {
+    padding: 20px;
+    background: var(--fbsm-gray-50);
+}
+
+.fbsm-panel .fbsm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--fbsm-gray-200);
+}
+
+.fbsm-panel .fbsm-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--fbsm-gray-800);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fbsm-panel .fbsm-branch-name {
+    margin: 8px 0 0 0;
+    font-size: 14px;
+    color: var(--fbsm-gray-500);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fbsm-panel .fbsm-panic-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.fbsm-panel .fbsm-panic-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 20px;
+    border-radius: var(--fbsm-radius);
+    border: 2px solid;
+    cursor: pointer;
+    transition: var(--fbsm-transition);
+    min-width: 100px;
+    font-family: inherit;
+}
+
+.fbsm-panel .fbsm-panic-btn.is-open {
+    background: var(--fbsm-success-light);
+    border-color: var(--fbsm-success);
+    color: #166534;
+}
+
+.fbsm-panel .fbsm-panic-btn.is-closed {
+    background: var(--fbsm-danger-light);
+    border-color: var(--fbsm-danger);
+    color: #dc2626;
+}
+
+.fbsm-panel .fbsm-panic-btn.fbsm-panic-total {
+    background: var(--fbsm-danger);
+    border-color: var(--fbsm-danger);
+    color: white;
+}
+
+.fbsm-panel .fbsm-panic-btn.fbsm-panic-total:hover {
+    background: #dc2626;
+}
+
+.fbsm-panel .fbsm-panic-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.fbsm-panel .fbsm-panic-icon {
+    font-size: 24px;
+}
+
+.fbsm-panel .fbsm-panic-label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fbsm-panel .fbsm-panic-status {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Filters */
+.fbsm-panel .fbsm-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.fbsm-panel .fbsm-search-box {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+
+.fbsm-panel .fbsm-search-input {
+    width: 100%;
+    padding: 12px 40px 12px 14px;
+    border: 2px solid var(--fbsm-gray-200);
+    border-radius: var(--fbsm-radius-sm);
+    font-size: 14px;
+}
+
+.fbsm-panel .fbsm-search-input:focus {
+    outline: none;
+    border-color: var(--fbsm-primary);
+}
+
+/* Stats */
+.fbsm-panel .fbsm-stats {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding: 16px;
+    background: white;
+    border-radius: var(--fbsm-radius-sm);
+    margin-top: 20px;
+}
+
+.fbsm-panel .fbsm-stat-item {
+    text-align: center;
+}
+
+.fbsm-panel .fbsm-stat-value {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--fbsm-gray-800);
+}
+
+.fbsm-panel .fbsm-stat-label {
+    font-size: 12px;
+    color: var(--fbsm-gray-500);
+    text-transform: uppercase;
+}
+
+.fbsm-panel .fbsm-stat-available .fbsm-stat-value {
+    color: var(--fbsm-success);
+}
+
+.fbsm-panel .fbsm-stat-unavailable .fbsm-stat-value {
+    color: var(--fbsm-danger);
+}
+
+/* ============================================
+   CHIPS DE FILTRO DE ESTATUS
+   ============================================ */
+.fbsm-status-chips {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--fbsm-gray-100);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--fbsm-gray-200);
+}
+
+.fbsm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--fbsm-gray-600);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.fbsm-chip:hover {
+    background: white;
+    color: var(--fbsm-gray-800);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* Chip "Todos" activo */
+.fbsm-chip-all.active {
+    background: white;
+    color: var(--fbsm-gray-800);
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Chip "Activo" activo */
+.fbsm-chip-active.active {
+    background: var(--fbsm-success);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.35);
+}
+
+.fbsm-chip-active.active .fbsm-chip-dot {
+    background: rgba(255,255,255,0.7);
+}
+
+/* Chip "Inactivo" activo */
+.fbsm-chip-inactive.active {
+    background: var(--fbsm-danger);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+}
+
+.fbsm-chip-inactive.active .fbsm-chip-dot {
+    background: rgba(255,255,255,0.7);
+}
+
+/* Dot indicador de color en estado inactivo */
+.fbsm-chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.fbsm-chip-active .fbsm-chip-dot {
+    background: var(--fbsm-success);
+}
+
+.fbsm-chip-inactive .fbsm-chip-dot {
+    background: var(--fbsm-danger);
+}
+
+/* Contador dentro del chip */
+.fbsm-chip-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(0,0,0,0.1);
+    line-height: 1;
+}
+
+.fbsm-chip-active.active .fbsm-chip-count,
+.fbsm-chip-inactive.active .fbsm-chip-count {
+    background: rgba(255,255,255,0.25);
+}
+
+/* ============================================
+   ESTADO VACÍO (SIN RESULTADOS)
+   ============================================ */
+.fbsm-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    gap: 12px;
+    text-align: center;
+}
+
+.fbsm-empty-icon {
+    font-size: 40px;
+    line-height: 1;
+    opacity: 0.7;
+}
+
+.fbsm-empty-msg {
+    font-size: 14px;
+    color: var(--fbsm-gray-500);
+    margin: 0;
+    max-width: 280px;
+    line-height: 1.5;
+}
+
+.fbsm-empty-reset {
+    margin-top: 4px;
+    padding: 8px 16px;
+    background: var(--fbsm-primary-light);
+    color: var(--fbsm-primary-dark);
+    border: none;
+    border-radius: var(--fbsm-radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.fbsm-empty-reset:hover {
+    background: var(--fbsm-primary);
+    color: white;
+}

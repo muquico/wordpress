@@ -1,0 +1,293 @@
+
+
+
+
+
+.container-fluid {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+.container-fluid.foodbook-report-page  .foodbook-wrapper {
+    margin: 0;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.625;
+    color: #777777;
+    text-align: left;
+    background-color: #FFFFFF;
+}
+.container-fluid.foodbook-report-page .foodbook-wrapper .fb-tab-content{
+    padding: 30px;
+    margin-top: 30px;
+}
+.container-fluid.foodbook-report-page .foodbook-wrapper .fb-tab-content .container-fluid .row {
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+    width:100%;
+}
+.container-fluid.foodbook-report-page .foodbook-wrapper .fb-tab-content .container-fluid .row .col-12{
+    -ms-flex: 0 0 100%;
+    -webkit-box-flex: 0;
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+h2.foodbook-report-title {
+    text-align: center;
+}
+#foodbook-report-controller .col-3{
+    -webkit-box-flex: 0;
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+#foodbook-report-controller .col-6.foodbook-report-date-range-container {
+    display: flex;
+    justify-content: center;
+}
+#foodbook-report-controller .col-3.foodbook-report-filter-button-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#foodbook-report-controller .col-3.foodbook-report-filter-button-container .fb_btn_fill {
+    background-color: #021343;
+    color: #fff;
+    font-size: 14px;
+    border-radius: 5px;
+    padding: 10.5px 20px;
+    font-weight: 600;
+    border: none;
+    -webkit-transition: 0.3s ease-in;
+    transition: 0.3s ease-in;
+    display: inline-block;
+    cursor: pointer;
+
+    line-height: 1.2;
+}
+
+
+#tbl_foodbook_report{
+    margin-top:16px;
+
+}    
+
+@media  (max-width:13390px)  {
+    #tbl_foodbook_report tbody tr td,
+    #tbl_foodbook_report thead tr th{
+        word-break: break-word;
+        font-size: 14px;
+    }
+}
+
+@media  (max-width:992px)  {
+    #tbl_foodbook_report tbody tr td,
+    #tbl_foodbook_report thead tr th{
+        word-break: break-word;
+        font-size: 12px;
+    }
+}
+@media  (max-width:768px)  {
+    #tbl_foodbook_report tbody tr td,
+    #tbl_foodbook_report thead tr th{
+        word-break: break-word;
+        font-size: 10px;
+    }
+}
+#tbl_foodbook_report tr:nth-last-child(-n+3) td {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+#download_foodbook_report,
+#filter_foodbook_report{
+    height: 100%;
+    min-height: 100%;
+
+}
+#download_foodbook_report:active,
+#download_foodbook_report:focus,
+#filter_foodbook_report:active,
+#filter_foodbook_report:focus {
+    color: white !important;
+    background-color: #FB9426 !important;
+}
+
+#foodbook-report-controller .col-4.foodbook-report-date-range-container {
+    display: flex;
+    justify-content: center;
+}
+
+
+
+
+
+
+
+#foodbook-report-wrapper .container-fluid {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+#foodbook-report-wrapper .container-fluid.foodbook-report-page .foodbook-wrapper {
+    height: 100%;
+    min-height: 100%!important;
+
+}
+
+#foodbook-report-wrapper .foodbook-wrapper {
+    line-height: 1.625;
+    margin: 0;
+    color: #777777;
+    background-color: #FFFFFF;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 300;
+}
+
+#foodbook-report-wrapper .container-fluid.foodbook-report-page .foodbook-wrapper .fb-tab-content{
+    height: 100%;
+    min-height: 100%!important;
+    padding: 30px;
+    margin-top: 30px;
+
+}
+#pos_download_transaction,
+#pos_filter_transaction{
+    height: 100%;
+    min-height: 100%;
+
+}
+h2.foodbook-report-title{
+    margin-bottom:16px;
+    text-align: center;
+}
+/*
+#foodbook-report-controller  .col-6.foodbook-report-date-range-container{
+    flex: 0 0 75%;
+    max-width: 75%;
+    padding-right: 0px;
+    padding-left: 0px;
+} */
+
+
+
+#foodbook-report-controller  .foodbook-report-filter-button-container {
+    display: flex;
+    justify-content: space-between; /* Ensure even spacing between the buttons */
+    gap: 10px; /* Optional: Adjust spacing between buttons */
+}
+
+#foodbook-report-controller .foodbook-report-filter-button-container .fb_btn_fill {
+    flex: 1; /* Each button takes equal width */
+    box-sizing: border-box; /* Include padding and border in width calculation */
+    padding: 10px; /* Adjust padding as needed */
+    border-radius: 5px; /* Optional: Add rounded corners */
+    text-align: center; /* Center the content inside each button */
+}
+
+#foodbook-report-controller .foodbook-report-filter-button-container .fb_btn_fill i {
+    margin-right: 5px; /* Space between the icon and text */
+}
+
+#foodbook-report-controller .foodbook-report-filter-button-container .fb_btn_fill:first-child {
+    margin-right: 5px; /* Optional: Add space between the first and second buttons */
+}
+
+#foodbook-report-controller  .daterangepicker .drp-buttons .cancelBtn.btn.btn-sm.btn-default {
+    padding: 4px 8px;
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+.drp-buttons .applyBtn.btn.btn-sm.btn-primary,
+.drp-buttons .cancelBtn.btn.btn-sm.btn-default {
+    all: unset;
+    
+  }
+  .drp-buttons .applyBtn.btn.btn-sm.btn-primary,
+.drp-buttons .cancelBtn.btn.btn-sm.btn-default {
+  z-index: 1;
+
+  display: inline-block;
+  line-height: 1;
+  padding: 4px 8px;
+  margin-left: 8px;
+  border: 1px solid #f79101!important;
+  outline: 0;
+  color: #f79101;
+  background-color: transparent;
+  box-shadow: none;
+
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+
+  text-transform: capitalize;
+  font-size: 12px;
+  font-weight: bold;
+
+  font-weight: 500;
+}
+#foodbook-report-date-range {
+line-height: 50px; /* Match the height to vertically center */
+text-align: center; 
+}
+.row.tbl_pos_transactions_container{
+    margin-top: 32px;
+}
+.row.tbl_pos_transactions_container #tbl_pos_transactions_wrapper{
+    width: 100%;
+}
+#foodbook-report-date-range{
+    height: 40px!important;
+    color:#2c3338!important;
+    border:1px solid #8c8f94!important;
+    border-radius: 4px;
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 45%;
+    min-width: 45%;
+    
+}
+#foodbook-report-controller .col-3:first-of-type {
+    /* Add your styles here */
+    padding-left: 0px;
+}
+#foodbook-report-controller .col-3:last-of-type {
+    /* Add your styles here */
+    padding-right: 0px;
+}
+
+
+@media  (max-width:1144px)  {
+    #foodbook-report-controller{
+        flex-direction: column;
+    }
+    .foodbook-report-page .foodbook-wrapper .fb-tab-content #foodbook-report-controller .col-3, 
+    .foodbook-report-page .foodbook-wrapper .fb-tab-content #foodbook-report-controller .col-6 {
+        margin-bottom: 10px !important;
+        width: 100% !important;
+        align-items: flex-start !important;
+       
+        width: 100%;
+        min-width: 100%;
+        padding-left: 0px;
+    }
+    #foodbook-report-controller .col-6.foodbook-report-date-range-container {
+        justify-content: flex-start
+    }
+}

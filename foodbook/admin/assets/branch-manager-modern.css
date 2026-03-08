@@ -1,0 +1,2802 @@
+/**
+ * FoodBook Branch Manager - Modern UI Redesign
+ * Version: 2.0
+ *
+ * Modernización completa del panel Branch Manager
+ * - Tipografía Inter
+ * - Sistema de colores corporativo basado en azul
+ * - Componentes modernos (badges, stepper, cards)
+ */
+
+/* ============================================
+   1. TIPOGRAFÍA MODERNA - INTER
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+.foodbook-wrapper,
+.foodbook-wrapper * {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ============================================
+   2. VARIABLES CSS - PALETA DE COLORES
+   ============================================ */
+:root {
+    /* Colores corporativos */
+    --fb-primary: #2563eb;
+    --fb-primary-light: #3b82f6;
+    --fb-primary-dark: #1d4ed8;
+    --fb-primary-50: #eff6ff;
+    --fb-primary-100: #dbeafe;
+    --fb-primary-200: #bfdbfe;
+
+    /* Estados */
+    --fb-success: #10b981;
+    --fb-success-light: #34d399;
+    --fb-success-bg: #d1fae5;
+    --fb-warning: #f59e0b;
+    --fb-warning-bg: #fef3c7;
+    --fb-error: #ef4444;
+    --fb-error-bg: #fee2e2;
+
+    /* Neutros */
+    --fb-gray-50: #f9fafb;
+    --fb-gray-100: #f3f4f6;
+    --fb-gray-200: #e5e7eb;
+    --fb-gray-300: #d1d5db;
+    --fb-gray-400: #9ca3af;
+    --fb-gray-500: #6b7280;
+    --fb-gray-600: #4b5563;
+    --fb-gray-700: #374151;
+    --fb-gray-800: #1f2937;
+    --fb-gray-900: #111827;
+
+    /* Shadows */
+    --fb-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --fb-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    --fb-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --fb-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+    /* Border radius */
+    --fb-radius-sm: 6px;
+    --fb-radius: 10px;
+    --fb-radius-lg: 20px;
+    --fb-radius-xl: 18px;
+    --fb-radius-full: 9999px;
+}
+
+/* ============================================
+   3. TARJETAS DE RESUMEN MODERNIZADAS
+   ============================================ */
+.fb-stats-modern .fb_col_lg_4 {
+    margin-bottom: 10px;
+}
+
+.fb-single-Statistics {
+    background: white;
+    border-radius: var(--fb-radius-lg);
+    padding: 12px 14px;
+    box-shadow: var(--fb-shadow-sm);
+    border: 1px solid var(--fb-gray-200);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fb-single-Statistics:hover {
+    box-shadow: var(--fb-shadow-md);
+    border-color: var(--fb-primary-200);
+}
+
+/* Contenedor de icono */
+.fb-stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--fb-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.fb-stat-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+/* Contenido de estadística */
+.fb-stat-content {
+    flex: 1;
+}
+
+.fb-stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 1px 0;
+    color: var(--fb-gray-800);
+}
+
+.fb-stat-label {
+    font-size: 12px;
+    color: var(--fb-gray-500);
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Colores por tipo de tarjeta */
+/* Total Orders - Azul */
+.fb-stat-orders .fb-stat-icon {
+    background-color: var(--fb-primary-100);
+    color: var(--fb-primary);
+}
+
+.fb-stat-value-total .fb-stat-icon {
+    background-color: var(--fb-primary-100);
+    color: var(--fb-primary);
+}
+
+/* Completed - Verde */
+.fb-stat-completed .fb-stat-icon {
+    background-color: var(--fb-success-bg);
+    color: var(--fb-success);
+}
+
+.fb-stat-value-completed .fb-stat-icon {
+    background-color: var(--fb-success-bg);
+    color: var(--fb-success);
+}
+
+/* Cancelled - Rojo */
+.fb-stat-cancelled .fb-stat-icon {
+    background-color: var(--fb-error-bg);
+    color: var(--fb-error);
+}
+
+.fb-stat-value-cancelled .fb-stat-icon {
+    background-color: var(--fb-error-bg);
+    color: var(--fb-error);
+}
+
+/* Statistics area más compacta */
+.statistics-area {
+    margin: 16px 0 24px !important;
+}
+
+.statistics-area .row {
+    gap: 0;
+}
+
+.statistics-area .col-lg-4 {
+    margin-bottom: 16px;
+}
+
+/* ============================================
+   4. BARRA DE BÚSQUEDA PERMANENTE
+   ============================================ */
+.fb-search-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.fb-search-box {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+}
+
+.fb-search-box input {
+    width: 100%;
+    height: 42px;
+    padding: 0 16px 0 44px;
+    border: 1px solid var(--fb-gray-300);
+    border-radius: var(--fb-radius);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--fb-gray-800);
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.fb-search-box input:focus {
+    outline: none;
+    border-color: var(--fb-primary);
+    box-shadow: 0 0 0 3px var(--fb-primary-100);
+}
+
+.fb-search-box input::placeholder {
+    color: var(--fb-gray-400);
+}
+
+.fb-search-box::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+    background-size: contain;
+    pointer-events: none;
+}
+
+/* Ocultar barra de búsqueda de DataTables */
+.dataTables_filter {
+    display: none !important;
+}
+
+/* ============================================
+   5. BOTONES DE NOTIFICACIÓN/FILTRO MODERNOS
+   ============================================ */
+.notifi-number-count {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 0 0 20px !important;
+    padding: 0;
+}
+
+.fb-noti-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: #fff;
+    border: 1px solid var(--fb-gray-200);
+    border-radius: var(--fb-radius);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fb-gray-700);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 0 !important;
+    position: relative;
+}
+
+.fb-noti-inner:hover {
+    background: var(--fb-gray-50);
+    border-color: var(--fb-gray-300);
+}
+
+.fb-noti-inner.active,
+.fb-noti-inner:focus {
+    background: var(--fb-primary);
+    border-color: var(--fb-primary);
+    color: #fff;
+}
+
+.fb-noti-inner.active span {
+    background: #fff;
+    color: var(--fb-primary);
+}
+
+.fb-noti-inner span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    background: var(--fb-primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: var(--fb-radius-full);
+    position: static;
+    transform: none;
+}
+
+/* Estado con más de 0 pedidos */
+.fb-noti-inner span.has-orders {
+    animation: pulse-badge 2s infinite;
+    background: var(--fb-error) !important;
+    color: #fff !important;
+}
+
+.fb-noti-inner.active span.has-orders {
+    background: #fff !important;
+    color: var(--fb-primary) !important;
+}
+
+@keyframes pulse-badge {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ============================================
+   6. BADGES DE ESTADO MODERNOS (TABLA)
+   ============================================ */
+.order-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--fb-radius-full);
+    text-transform: capitalize;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+/* Estado: Pedido realizado / Nuevo - Azul suave */
+.order-status.op-status,
+.order-status:not([class*="-status"]) {
+    background: #dbeafe;
+    color: #1e40af;
+    border-color: #93c5fd;
+}
+
+/* Estado: Aceptado - Verde suave */
+.order-status.ao-status {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+/* Estado: Enviado a cocina - Azul medio */
+.order-status.stc-status {
+    background: #e0e7ff;
+    color: #3730a3;
+    border-color: #a5b4fc;
+}
+
+/* Estado: Cocina acepta - Azul corporativo */
+.order-status.ac-status {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-color: #60a5fa;
+}
+
+/* Estado: Preparación completada - Azul medio */
+.order-status.cc-status {
+    background: #bfdbfe;
+    color: #1e40af;
+    border-color: #3b82f6;
+}
+
+/* Estado: En camino - Azul oscuro */
+.order-status.owd-status {
+    background: #93c5fd;
+    color: #1e3a8a;
+    border-color: #2563eb;
+}
+
+/* Estado: Entrega completada - Verde oscuro */
+.order-status.dc-status {
+    background: #bbf7d0;
+    color: #14532d;
+    border-color: #22c55e;
+}
+
+/* Estado: Cancelado - Rojo suave */
+.order-status.oc-status,
+.order-status.of-status {
+    background: #fecaca;
+    color: #991b1b;
+    border-color: #f87171;
+}
+
+/* Estado: Pre-order - Naranja suave */
+.order-status.pre-order {
+    background: #fed7aa;
+    color: #9a3412;
+    border-color: #fb923c;
+}
+
+/* Timestamp compacto */
+.time-status {
+    font-size: 11px;
+    color: var(--fb-gray-500);
+    font-weight: 400;
+    margin-top: 2px;
+    display: inline-block;
+}
+
+/* ============================================
+   7. BOTÓN VER PEDIDO - ICONO OJO
+   ============================================ */
+.fb-view-order {
+    width: 18px;
+    height: 18px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%236b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>');
+    color: var(--fb-primary);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    background-color: transparent !important;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.fb-view-order:hover {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%232563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>');
+    transform: scale(1.05);
+}
+
+/* Prevent multiple eye icons */
+.fb-view-order * {
+    display: none !important;
+}
+
+.fb-view-order svg {
+    display: none !important;
+}
+
+.fb-view-order::before,
+.fb-view-order::after {
+    display: none !important;
+}
+
+/* Force single eye icon */
+td .fb-view-order:not(:first-child) {
+    display: none !important;
+}
+
+/* Tooltip */
+.fb-view-order[title] {
+    position: relative;
+}
+
+/* ============================================
+   8. MODAL - STEPPER DE ESTADOS
+   ============================================ */
+.status-button-area {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 16px;
+    background: var(--fb-gray-50);
+    border-radius: var(--fb-radius-lg);
+    margin: 16px 0 24px !important;
+    justify-content: flex-start !important;
+}
+
+/* Stepper container */
+.fb-status-stepper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    overflow-x: auto;
+    padding: 8px 0;
+    gap: 0;
+}
+
+.fb-status-stepper::-webkit-scrollbar {
+    height: 4px;
+}
+
+.fb-status-stepper::-webkit-scrollbar-track {
+    background: var(--fb-gray-100);
+    border-radius: 4px;
+}
+
+.fb-status-stepper::-webkit-scrollbar-thumb {
+    background: var(--fb-gray-300);
+    border-radius: 4px;
+}
+
+/* Step individual */
+.fb-step {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.fb-step-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #fff;
+    border: 2px solid var(--fb-gray-200);
+    border-radius: var(--fb-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 80px;
+    position: relative;
+}
+
+.fb-step-btn:hover {
+    border-color: var(--fb-primary-200);
+    background: var(--fb-primary-50);
+}
+
+.fb-step-btn .step-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--fb-gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fb-step-btn .step-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--fb-gray-500);
+}
+
+.fb-step-btn .step-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--fb-gray-600);
+    text-align: center;
+    line-height: 1.2;
+    max-width: 70px;
+}
+
+/* Step connector */
+.fb-step-connector {
+    width: 24px;
+    height: 2px;
+    background: var(--fb-gray-200);
+    flex-shrink: 0;
+}
+
+/* Estado completado */
+.fb-step.completed .fb-step-btn {
+    border-color: var(--fb-success);
+    background: var(--fb-success-bg);
+}
+
+.fb-step.completed .step-icon {
+    background: var(--fb-success);
+}
+
+.fb-step.completed .step-icon svg {
+    stroke: #fff;
+}
+
+.fb-step.completed .step-label {
+    color: var(--fb-success);
+}
+
+.fb-step.completed + .fb-step-connector,
+.fb-step.completed ~ .fb-step-connector {
+    background: var(--fb-success);
+}
+
+/* Estado activo */
+.fb-step.active .fb-step-btn {
+    border-color: var(--fb-primary);
+    background: var(--fb-primary-50);
+    box-shadow: 0 0 0 3px var(--fb-primary-100);
+}
+
+.fb-step.active .step-icon {
+    background: var(--fb-primary);
+}
+
+.fb-step.active .step-icon svg {
+    stroke: #fff;
+}
+
+.fb-step.active .step-label {
+    color: var(--fb-primary);
+    font-weight: 600;
+}
+
+/* Estado cancelado */
+.fb-step.cancelled .fb-step-btn {
+    border-color: var(--fb-error);
+    background: var(--fb-error-bg);
+}
+
+.fb-step.cancelled .step-icon {
+    background: var(--fb-error);
+}
+
+.fb-step.cancelled .step-icon svg {
+    stroke: #fff;
+}
+
+.fb-step.cancelled .step-label {
+    color: var(--fb-error);
+}
+
+/* Estilo para los botones actuales del modal */
+.fb_modal_content .status-button-area span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    margin: 4px !important;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: var(--fb-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    background: var(--fb-gray-100);
+    color: var(--fb-gray-700);
+    border: 1px solid var(--fb-gray-200);
+}
+
+.fb_modal_content .status-button-area span:hover {
+    background: var(--fb-gray-200);
+    border-color: var(--fb-gray-300);
+}
+
+/* Aceptar pedido */
+.fb_modal_content .status-button-area span.accept-order {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.fb_modal_content .status-button-area span.accept-order:hover {
+    background: #bbf7d0;
+}
+
+/* Cancelar pedido */
+.fb_modal_content .status-button-area span.order-cancel {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+    border-color: #fca5a5;
+}
+
+.fb_modal_content .status-button-area span.order-cancel:hover {
+    background: #fecaca !important;
+}
+
+/* Estado activo en modal */
+.fb_modal_content .status-button-area span.status-active {
+    background: var(--fb-primary) !important;
+    color: #fff !important;
+    border-color: var(--fb-primary-dark) !important;
+    position: relative;
+}
+
+.fb_modal_content .status-button-area span.status-active::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    background: var(--fb-success);
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 10px;
+}
+
+/* Ocultar estados ya pasados (con fb-d-none) */
+.fb_modal_content .status-button-area span.fb-d-none {
+    display: none !important;
+}
+
+/* ============================================
+   9. FUNCIONALIDAD DE COPIADO
+   ============================================ */
+.fb-copyable {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 4px 8px;
+    margin: -4px -8px;
+    border-radius: var(--fb-radius-sm);
+    transition: background 0.2s ease;
+}
+
+.fb-copyable:hover {
+    background: var(--fb-gray-100);
+}
+
+.fb-copyable .copy-icon {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    width: 16px;
+    height: 16px;
+}
+
+.fb-copyable:hover .copy-icon {
+    opacity: 1;
+}
+
+.fb-copyable.copied .copy-icon {
+    opacity: 1;
+}
+
+.fb-copy-tooltip {
+    position: absolute;
+    background: var(--fb-gray-800);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: var(--fb-radius-sm);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: all 0.2s ease;
+}
+
+.fb-copyable.show-tooltip .fb-copy-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   10. VALOR TOTAL EN MODAL
+   ============================================ */
+.fb-order-total-display {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--fb-primary) 0%, var(--fb-primary-dark) 100%);
+    border-radius: var(--fb-radius);
+    color: #fff;
+}
+
+.fb-order-total-display .total-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+}
+
+.fb-order-total-display .total-value {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* ============================================
+   11. TABLA MODERNA
+   ============================================ */
+table.dataTable {
+    border: none;
+    border-radius: var(--fb-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--fb-shadow);
+}
+
+table.dataTable thead th {
+    background: var(--fb-gray-50);
+    color: var(--fb-gray-700);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    border: none;
+    border-bottom: 1px solid var(--fb-gray-200);
+    transition: all 0.2s ease;
+}
+
+table.dataTable thead th:hover {
+    background: var(--fb-gray-100);
+}
+
+/* Flechas de ordenamiento mejoradas */
+table.dataTable thead th.sorting,
+table.dataTable thead th.sorting_asc,
+table.dataTable thead th.sorting_desc {
+    cursor: pointer;
+    position: relative;
+    padding-right: 32px;
+}
+
+table.dataTable thead th.sorting::after,
+table.dataTable thead th.sorting_asc::after,
+table.dataTable thead th.sorting_desc::after {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    content: '';
+    transition: all 0.2s ease;
+}
+
+table.dataTable thead th.sorting::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9l4-4 4 4'/%3E%3Cpath d='M16 15l-4 4-4-4'/%3E%3C/svg%3E");
+}
+
+table.dataTable thead th.sorting_asc::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 15l4-4 4 4'/%3E%3C/svg%3E");
+}
+
+table.dataTable thead th.sorting_desc::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9l4 4 4-4'/%3E%3C/svg%3E");
+}
+
+table.dataTable thead th.sorting:hover::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9l4-4 4 4'/%3E%3Cpath d='M16 15l-4 4-4-4'/%3E%3C/svg%3E");
+}
+
+table.dataTable tbody td {
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 1px solid var(--fb-gray-100);
+    font-size: 14px;
+    color: var(--fb-gray-700);
+    vertical-align: middle;
+}
+
+table.dataTable tbody tr:hover {
+    background: var(--fb-primary-50) !important;
+}
+
+table.dataTable tbody tr:nth-of-type(odd) {
+    background: #fff;
+}
+
+table.dataTable tbody tr:nth-of-type(even) {
+    background: var(--fb-gray-50);
+}
+
+/* ============================================
+   12. MODAL MEJORADO
+   ============================================ */
+.fb_modal_wrap .fb_modal_inner {
+    border-radius: var(--fb-radius-xl);
+    box-shadow: var(--fb-shadow-lg);
+}
+
+.fb_modal_content .fb_modal_title {
+    background: linear-gradient(135deg, var(--fb-gray-50) 0%, #fff 100%);
+    border-bottom: 1px solid var(--fb-gray-200);
+    padding: 20px 24px;
+}
+
+.fb_modal_content .fb_modal_title h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--fb-gray-900);
+}
+
+.fb_modal_wrap .fb_close_modal {
+    background: var(--fb-error);
+    width: 32px;
+    height: 32px;
+    top: -12px;
+    right: -12px;
+    transition: all 0.2s ease;
+}
+
+.fb_modal_wrap .fb_close_modal:hover {
+    background: #dc2626;
+    transform: scale(1.1);
+}
+
+/* Header del modal con info del pedido */
+.fb-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, var(--fb-gray-50) 0%, #fff 100%);
+    border-bottom: 1px solid var(--fb-gray-200);
+}
+
+.fb-modal-header .order-info {
+    flex: 1;
+}
+
+.fb-modal-header .order-id {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--fb-gray-900);
+    margin: 0 0 4px 0;
+}
+
+.fb-modal-header .order-meta {
+    font-size: 13px;
+    color: var(--fb-gray-500);
+}
+
+/* ============================================
+   13. RESPONSIVE
+   ============================================ */
+@media (max-width: 1200px) {
+    .fb-single-Statistics {
+        padding: 16px 20px;
+    }
+
+    .fb-single-Statistics h2 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 992px) {
+    .fb-search-box {
+        max-width: 100%;
+    }
+
+    .notifi-number-count {
+        flex-wrap: wrap;
+    }
+
+    .fb-noti-inner {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .fb-single-Statistics {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+
+    .fb-single-Statistics::before {
+        width: 40px;
+        height: 40px;
+    }
+
+    .fb-single-Statistics h2 {
+        font-size: 20px;
+    }
+
+    .status-button-area {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    .fb_modal_content .status-button-area span {
+        flex: 0 0 calc(50% - 8px);
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .fb-single-Statistics {
+        flex-direction: column;
+        text-align: center !important;
+        padding: 16px;
+    }
+
+    .fb-single-Statistics::before {
+        margin: 0 auto;
+    }
+
+    .fb-noti-inner {
+        flex: 1;
+        min-width: calc(50% - 4px);
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   14. ANIMACIONES
+   ============================================ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fb_popup_modal.open .fb_modal_inner {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ============================================
+   15. BOTONES DE ACCIÓN DEL MODAL (NUEVO DISEÑO)
+   ============================================ */
+.fbm-actions-primary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 16px;
+    background: var(--fb-gray-50);
+    border-radius: var(--fb-radius-lg);
+    margin: 16px 0 24px;
+}
+
+.fbm-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--fb-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    border: 1px solid var(--fb-gray-200);
+    background: #fff;
+    color: var(--fb-gray-700);
+}
+
+.fbm-action-btn:hover {
+    border-color: var(--fb-gray-300);
+    background: var(--fb-gray-100);
+    transform: translateY(-1px);
+}
+
+.fbm-action-btn svg {
+    flex-shrink: 0;
+}
+
+/* Botón Aceptar - Verde */
+.fbm-action-btn.fbm-action-accept {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.fbm-action-btn.fbm-action-accept:hover {
+    background: #bbf7d0;
+    border-color: #4ade80;
+}
+
+/* Botón Cancelar - Rojo */
+.fbm-action-btn.fbm-action-cancel {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #fca5a5;
+}
+
+.fbm-action-btn.fbm-action-cancel:hover {
+    background: #fecaca;
+    border-color: #f87171;
+}
+
+/* Botón Completar - Verde oscuro */
+.fbm-action-btn.fbm-action-complete {
+    background: #d1fae5;
+    color: #047857;
+    border-color: #6ee7b7;
+}
+
+.fbm-action-btn.fbm-action-complete:hover {
+    background: #a7f3d0;
+    border-color: #34d399;
+}
+
+/* Estado activo (status-active) */
+.fbm-action-btn.status-active {
+    background: var(--fb-primary) !important;
+    color: #fff !important;
+    border-color: var(--fb-primary-dark) !important;
+    box-shadow: 0 0 0 3px var(--fb-primary-100);
+    position: relative;
+}
+
+.fbm-action-btn.status-active::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    background: var(--fb-success);
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 10px;
+    border: 2px solid #fff;
+}
+
+.fbm-action-btn.status-active svg {
+    stroke: #fff;
+}
+
+/* Ocultar botones ya usados */
+.fbm-action-btn.fb-d-none {
+    display: none !important;
+}
+
+/* ============================================
+   16. FUNCIONALIDAD COPIADO - JAVASCRIPT HELPER
+   ============================================ */
+.fb-copyable:hover {
+    background: var(--fb-gray-100);
+}
+
+.fb-copyable:hover .copy-icon {
+    opacity: 1 !important;
+}
+
+.fb-copied-tooltip {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--fb-gray-800);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: var(--fb-radius);
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 10000;
+    animation: slideIn 0.3s ease, fadeOut 0.3s ease 1.5s forwards;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* ============================================
+   17. AJUSTES PARA TARJETAS DE RESUMEN
+   ============================================ */
+.statistics-area .fb-single-Statistics {
+    flex-direction: column;
+    text-align: center !important;
+    padding: 20px 16px;
+}
+
+.statistics-area .fb-single-Statistics::before {
+    margin: 0 auto 12px auto;
+}
+
+.statistics-area .fb-single-Statistics h2 {
+    margin-bottom: 4px !important;
+}
+
+/* Wrapper para contenido de estadísticas */
+.fb-stat-content {
+    text-align: center;
+}
+
+/* ============================================
+   18. BARRA DE BÚSQUEDA PERSISTENTE
+   ============================================ */
+.fb-persistent-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid var(--fb-gray-200);
+    border-radius: var(--fb-radius-lg);
+    box-shadow: var(--fb-shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.fb-persistent-search:hover {
+    border-color: var(--fb-primary-200);
+    box-shadow: var(--fb-shadow);
+}
+
+.fb-persistent-search .search-input-wrapper {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+}
+
+.fb-persistent-search .search-input-wrapper input {
+    width: 100%;
+    height: 42px;
+    padding: 0 16px 0 44px;
+    border: 1px solid var(--fb-gray-200);
+    border-radius: var(--fb-radius);
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.2s ease;
+    background: var(--fb-gray-50);
+}
+
+.fb-persistent-search .search-input-wrapper input:focus {
+    outline: none;
+    border-color: var(--fb-primary);
+    box-shadow: 0 0 0 3px var(--fb-primary-100);
+    background: #fff;
+}
+
+.fb-persistent-search .search-input-wrapper input::placeholder {
+    color: var(--fb-gray-400);
+    font-style: italic;
+}
+
+.fb-persistent-search .search-input-wrapper .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--fb-gray-400);
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.fb-persistent-search .search-input-wrapper input:focus + .search-icon {
+    color: var(--fb-primary);
+}
+
+/* Style for "All Orders" filter button */
+.fb-noti-inner.fb-all-orders {
+    background: var(--fb-gray-100);
+    border-color: var(--fb-gray-300);
+    font-weight: 600;
+    order: -1; /* Always show first */
+}
+
+.fb-noti-inner.fb-all-orders.active {
+    background: var(--fb-primary);
+    border-color: var(--fb-primary);
+    color: #fff;
+    box-shadow: 0 0 0 3px var(--fb-primary-100);
+}
+
+.fb-noti-inner.fb-all-orders.active span {
+    background: #fff;
+    color: var(--fb-primary);
+}
+
+.fb-noti-inner.fb-all-orders:hover {
+    background: var(--fb-gray-200);
+    border-color: var(--fb-gray-400);
+}
+
+.fb-noti-inner.fb-all-orders.active:hover {
+    background: var(--fb-primary-dark);
+    border-color: var(--fb-primary-dark);
+}
+
+/* ============================================
+   19. NUEVO MODAL MODERNO (fbm-*)
+   ============================================ */
+.fbm-modal-container {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    background: #fff;
+    border-radius: var(--fb-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--fb-shadow-lg);
+}
+
+/* Header del modal */
+.fbm-header {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(135deg, var(--fb-primary) 0%, #1e40af 100%);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 16px 16px 0 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+.fbm-order-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.fbm-order-number {
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #fff !important;
+    border: none !important;
+    background: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--fb-radius);
+}
+
+.fbm-order-number::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px 18px;
+    flex-shrink: 0;
+}
+
+.fbm-order-number:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #2c29ea;
+}
+
+.fbm-order-number:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.fbm-total-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.fbm-header .fbm-total-price {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 0px 10px;
+    border-radius: var(--fb-radius-lg);
+    background: rgb(133 206 255 / 15%);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.fbm-header .fbm-total-label {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.fbm-header .fbm-total-amount {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.fbm-total-label {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 2px;
+}
+
+.fbm-total-amount {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fbbf24;
+}
+
+.fbm-branch-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--fb-gray-100);
+    color: var(--fb-gray-600);
+    border-radius: var(--fb-radius);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.fbm-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fbm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--fb-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.fbm-btn-outline {
+    background: #fff;
+    color: var(--fb-gray-700);
+    border: 1px solid var(--fb-gray-300);
+}
+
+.fbm-btn-outline:hover {
+    background: var(--fb-gray-100);
+    border-color: var(--fb-gray-400);
+}
+
+.fbm-btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.fbm-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: var(--fb-gray-100);
+    border: 1px solid var(--fb-gray-200);
+    border-radius: var(--fb-radius);
+    color: var(--fb-gray-600);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fbm-close-btn:hover {
+    background: var(--fb-error);
+    border-color: var(--fb-error);
+    color: #fff;
+}
+
+/* Body del modal */
+.fbm-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+/* Grid de información */
+.fbm-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.fbm-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--fb-gray-50);
+    border-radius: var(--fb-radius);
+    border: 1px solid var(--fb-gray-100);
+}
+
+.fbm-info-item svg {
+    flex-shrink: 0;
+    color: var(--fb-primary);
+    margin-top: 2px;
+}
+
+.fbm-info-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--fb-gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.fbm-info-value {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fb-gray-800);
+}
+
+/* Tarjetas de dirección */
+.fbm-address-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.fbm-address-card {
+    background: #fff;
+    border: 1px solid var(--fb-gray-200);
+    border-radius: var(--fb-radius-lg);
+    overflow: hidden;
+}
+
+.fbm-address-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--fb-gray-50);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fb-gray-700);
+    border-bottom: 1px solid var(--fb-gray-200);
+}
+
+.fbm-address-header svg {
+    color: var(--fb-primary);
+}
+
+.fbm-address-body {
+    padding: 16px;
+    font-size: 14px;
+    color: var(--fb-gray-700);
+    line-height: 1.6;
+}
+
+.fbm-address-body strong {
+    display: block;
+    font-weight: 600;
+    color: var(--fb-gray-900);
+    margin-bottom: 8px;
+}
+
+.fbm-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.fbm-phone-link,
+.fbm-email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--fb-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.fbm-phone-link:hover,
+.fbm-email-link:hover {
+    color: var(--fb-primary-dark);
+}
+
+.fbm-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: var(--fb-gray-100);
+    border: 1px solid var(--fb-gray-200);
+    border-radius: var(--fb-radius-sm);
+    color: var(--fb-gray-500);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fbm-copy-btn:hover {
+    background: var(--fb-primary);
+    border-color: var(--fb-primary);
+    color: #fff;
+}
+
+.fbm-copy-btn.copied {
+    background: var(--fb-success-bg);
+    border-color: var(--fb-success);
+    color: var(--fb-success);
+}
+
+/* Additional styles for modal sections */
+.fbm-items-section {
+    margin-bottom: 24px;
+}
+
+.fbm-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--fb-gray-800);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--fb-gray-100);
+}
+
+.fbm-section-title svg {
+    color: var(--fb-primary);
+}
+
+.fbm-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: var(--fb-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--fb-shadow-sm);
+    border: 1px solid var(--fb-gray-200);
+}
+
+.fbm-table th {
+    background: var(--fb-gray-50);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--fb-gray-700);
+    font-size: 13px;
+    border-bottom: 1px solid var(--fb-gray-200);
+}
+
+.fbm-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--fb-gray-100);
+    font-size: 14px;
+    color: var(--fb-gray-700);
+    vertical-align: middle;
+}
+
+.fbm-table .fbm-center {
+    text-align: center;
+}
+
+.fbm-table .fbm-right {
+    text-align: right;
+}
+
+.fbm-qty-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 8px;
+    background: var(--fb-primary-100);
+    color: var(--fb-primary);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--fb-radius-full);
+}
+
+.fbm-price {
+    font-weight: 600;
+    color: var(--fb-gray-800);
+}
+
+.fbm-notes-row td {
+    background: var(--fb-gray-50);
+    font-style: italic;
+    color: var(--fb-gray-600);
+}
+
+.fbm-totals {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: var(--fb-gray-50);
+    border-radius: var(--fb-radius-lg);
+    margin-top: 16px;
+}
+
+.fbm-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--fb-gray-700);
+}
+
+.fbm-total-row.fbm-discount {
+    color: var(--fb-success);
+}
+
+.fbm-total-row.fbm-grand-total {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--fb-gray-900);
+    padding-top: 8px;
+    border-top: 2px solid var(--fb-gray-200);
+    margin-top: 8px;
+}
+
+.fbm-phone-link:hover,
+.fbm-email-link:hover {
+    color: var(--fb-primary-dark);
+    text-decoration: underline;
+}
+
+.fbm-copy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: var(--fb-gray-100);
+    border: 1px solid var(--fb-gray-200);
+    border-radius: var(--fb-radius-sm);
+    color: var(--fb-gray-500);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fbm-copy-btn:hover {
+    background: var(--fb-primary);
+    border-color: var(--fb-primary);
+    color: #fff;
+}
+
+.fbm-address-text {
+    display: block;
+    color: var(--fb-gray-600);
+    margin-top: 8px;
+}
+
+/* Sección de items */
+.fbm-items-section {
+    margin-bottom: 24px;
+}
+
+.fbm-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fb-gray-800);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--fb-gray-200);
+}
+
+.fbm-section-title svg {
+    color: var(--fb-primary);
+}
+
+/* Tabla de items */
+.fbm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.fbm-table thead th {
+    padding: 12px 16px;
+    background: var(--fb-gray-50);
+    color: var(--fb-gray-600);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    border-bottom: 1px solid var(--fb-gray-200);
+}
+
+.fbm-table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--fb-gray-100);
+    color: var(--fb-gray-700);
+    vertical-align: middle;
+}
+
+.fbm-table tbody tr:hover {
+    background: var(--fb-primary-50);
+}
+
+.fbm-item-name {
+    font-weight: 500;
+    color: var(--fb-gray-900);
+}
+
+.fbm-center {
+    text-align: center;
+}
+
+.fbm-right {
+    text-align: right;
+}
+
+.fbm-qty-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    background: var(--fb-primary-100);
+    color: var(--fb-primary);
+    font-weight: 600;
+    border-radius: var(--fb-radius-full);
+}
+
+.fbm-extras {
+    font-size: 12px;
+    color: var(--fb-gray-500);
+}
+
+.fbm-price {
+    font-weight: 600;
+    color: var(--fb-gray-900);
+}
+
+.fbm-notes-row td {
+    background: var(--fb-warning-bg);
+    color: var(--fb-gray-700);
+    font-size: 13px;
+}
+
+.fbm-notes-row svg {
+    vertical-align: middle;
+    margin-right: 6px;
+    color: var(--fb-warning);
+}
+
+/* Totales */
+.fbm-totals {
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--fb-gray-50);
+    border-radius: var(--fb-radius);
+}
+
+.fbm-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--fb-gray-700);
+}
+
+.fbm-total-row.fbm-discount {
+    color: var(--fb-success);
+}
+
+.fbm-total-row.fbm-grand-total {
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 2px solid var(--fb-gray-200);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--fb-gray-900);
+}
+
+/* Sección de acciones */
+.fbm-actions-section {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--fb-gray-200);
+}
+
+.fbm-secondary-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.fbm-assign-group {
+    background: var(--fb-gray-50);
+    padding: 16px;
+    border-radius: var(--fb-radius);
+    border: 1px solid var(--fb-gray-200);
+}
+
+.fbm-assign-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fb-gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.fbm-inline-form {
+    display: flex;
+    gap: 8px;
+}
+
+.fbm-select {
+    flex: 1;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--fb-gray-300);
+    border-radius: var(--fb-radius);
+    font-size: 14px;
+    background: #fff;
+    color: var(--fb-gray-700);
+    cursor: pointer;
+}
+
+.fbm-select:focus {
+    outline: none;
+    border-color: var(--fb-primary);
+    box-shadow: 0 0 0 3px var(--fb-primary-100);
+}
+
+/* Área de mapa */
+.fbm-map-area {
+    margin-bottom: 24px;
+    border-radius: var(--fb-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--fb-gray-200);
+}
+
+/* Área de factura */
+.fbm-invoice-area {
+    display: none;
+}
+
+.fbm-invoice-area.active {
+    display: block;
+}
+
+/* ============================================
+   20. PRINT STYLES
+   ============================================ */
+@media print {
+    .status-button-area,
+    .fb-search-container,
+    .notifi-number-count,
+    .fb-persistent-search,
+    .fbm-actions-primary,
+    .fbm-actions-section,
+    .fbm-header-actions {
+        display: none !important;
+    }
+    
+    .fbm-modal-container {
+        max-height: none;
+        box-shadow: none;
+    }
+}
+
+/* ============================================
+   21. RESPONSIVE PARA NUEVO MODAL
+   ============================================ */
+@media (max-width: 768px) {
+    .fbm-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    
+    .fbm-header-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .fbm-info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .fbm-address-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .fbm-table {
+        font-size: 12px;
+    }
+    
+    .fbm-table thead th,
+    .fbm-table tbody td {
+        padding: 8px 12px;
+    }
+    
+    .fbm-actions-primary {
+        flex-direction: column;
+    }
+    
+    .fbm-action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .fbm-secondary-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .fbm-body {
+        padding: 16px;
+    }
+    
+    .fbm-order-badge {
+        padding: 6px 12px;
+    }
+    
+    .fbm-order-number {
+        font-size: 16px;
+    }
+    
+    .fbm-total-row.fbm-grand-total {
+        font-size: 16px;
+    }
+}
+
+/* ============================================
+   22. CORRECCIONES CRÍTICAS - FEBRERO 2026
+   ============================================ */
+
+/* --- BARRA DE BÚSQUEDA SIEMPRE VISIBLE --- */
+.fb-persistent-search,
+.dataTables_filter,
+.foodbook-order-list_filter {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.fb-persistent-search {
+    background: white;
+    border: 1px solid var(--fb-gray-200);
+    border-radius: var(--fb-radius);
+    padding: 8px 12px;
+    margin-bottom: 12px;
+}
+
+.fb-persistent-search input[type="search"],
+.fb-persistent-search input[type="text"] {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    width: 100%;
+    font-size: 14px;
+    color: var(--fb-gray-800);
+}
+
+/* --- CONTADORES DE NOTIFICACIÓN SIEMPRE VISIBLES --- */
+.notifi-number-count,
+.fb-order-notification,
+.fb-noti-inner {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.notifi-number-count {
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.fb-noti-inner {
+    background: white;
+    border: 1px solid var(--fb-gray-200);
+    border-radius: var(--fb-radius-full);
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fb-gray-700);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    align-items: center;
+    gap: 6px;
+}
+
+.fb-noti-inner:hover {
+    background: var(--fb-primary-50);
+    border-color: var(--fb-primary);
+    color: var(--fb-primary);
+}
+
+.fb-noti-inner.active {
+    background: var(--fb-primary);
+    border-color: var(--fb-primary);
+    color: white;
+}
+
+.fb-noti-inner span {
+    background: var(--fb-primary-100);
+    color: var(--fb-primary);
+    padding: 2px 8px;
+    border-radius: var(--fb-radius-full);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fb-noti-inner.active span {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+/* --- ICONO DE OJO: GRIS → AZUL (NO AMARILLO) --- */
+.fb-view-order {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--fb-radius);
+    background-color: var(--fb-gray-100) !important;
+    color: transparent !important;
+    text-indent: -9999px;
+    overflow: hidden;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%236b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>') !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 18px 18px !important;
+    border: none !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0 !important;
+}
+
+.fb-view-order:hover {
+    background-color: var(--fb-primary) !important;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>') !important;
+    color: transparent !important;
+}
+
+/* Ocultar texto "Ver" - solo icono */
+.fb-view-order span,
+.fb-view-order .view-text {
+    display: none !important;
+}
+
+/* Asegurar que solo hay UN icono de ojo */
+td .fb-view-order:not(:first-of-type) {
+    display: none !important;
+}
+
+/* Eliminar cualquier color amarillo */
+.fb-view-order,
+.fb-view-order *,
+.fb-view-order:hover,
+.fb-view-order:hover *,
+.fb-view-order:focus,
+.fb-view-order:active {
+    background-color: var(--fb-gray-100) !important;
+    color: var(--fb-gray-500) !important;
+}
+
+.fb-view-order:hover,
+.fb-view-order:hover * {
+    background-color: var(--fb-primary) !important;
+    color: white !important;
+}
+
+/* --- BADGE DE ESTADO: SOLO UNO, SIN DUPLICADOS --- */
+td .fb-status-code {
+    display: none !important;
+}
+
+td .order-status + .order-status,
+td .order-status + .order-status + .order-status,
+td .fb-status-badge + .fb-status-badge {
+    display: none !important;
+}
+
+.order-status,
+.fb-status-badge {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: var(--fb-radius-full);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Estados con colores correctos */
+.order-status.status-new,
+.order-status.status-pending,
+.order-status[data-status="OP"] {
+    background: var(--fb-primary-100) !important;
+    color: var(--fb-primary) !important;
+}
+
+.order-status.status-accepted,
+.order-status.status-cooking,
+.order-status[data-status="AO"],
+.order-status[data-status="AC"] {
+    background: #fef3c7 !important;
+    color: #d97706 !important;
+}
+
+.order-status.status-ready,
+.order-status.status-completed,
+.order-status[data-status="CC"],
+.order-status[data-status="DC"] {
+    background: var(--fb-success-bg) !important;
+    color: var(--fb-success) !important;
+}
+
+.order-status.status-cancelled,
+.order-status[data-status="OC"] {
+    background: var(--fb-error-bg) !important;
+    color: var(--fb-error) !important;
+}
+
+.order-status.status-delivery,
+.order-status[data-status="OWD"] {
+    background: #e0e7ff !important;
+    color: #4f46e5 !important;
+}
+
+/* --- BADGE DE PRECIO: AZUL/VERDE, NO AMARILLO --- */
+.fbm-total-price,
+.fbm-order-total,
+.order-total-badge {
+    display: inline-flex !important;
+    align-items: center;
+    font-weight: 400;
+    font-size: 12px;
+}
+
+.fbm-total-label {
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.fbm-total-amount {
+    font-weight: 700;
+}
+
+/* --- NÚMERO DE PEDIDO CON BOTÓN COPIAR --- */
+.fbm-order-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--fb-gray-800);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: var(--fb-radius);
+    transition: all 0.2s ease;
+    border: none !important;
+    background: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+.fbm-order-number::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2' ry='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.fbm-order-number:hover::after {
+    opacity: 1;
+}
+
+/* --- TARJETAS DE RESUMEN COMPACTAS Y EN ESPAÑOL --- */
+.fb-single-Statistics,
+.fb-stat-card {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+}
+
+.fb-stat-icon {
+    width: 44px !important;
+    height: 44px !important;
+}
+
+.fb-stat-content h3,
+.fb-stat-value {
+    font-size: 20px !important;
+    margin: 0 !important;
+}
+
+.fb-stat-content p,
+.fb-stat-label {
+    font-size: 12px !important;
+    margin: 0 !important;
+    color: var(--fb-gray-500);
+}
+
+/* Grid compacto para tarjetas */
+.fb-stats-modern,
+.fb-statistics-row {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+    gap: 12px !important;
+}
+
+/* --- DROPDOWN TEXTO VISIBLE --- */
+select,
+.fbm-select,
+.select2-container,
+.select2-selection {
+    color: var(--fb-gray-800) !important;
+    background: white !important;
+}
+
+select option {
+    color: var(--fb-gray-800) !important;
+    background: white !important;
+}
+
+/* --- ELIMINAR TODO COLOR AMARILLO --- */
+*[style*="yellow"],
+*[style*="#ff"],
+*[style*="rgb(255, 255, 0)"] {
+    background-color: var(--fb-gray-100) !important;
+    color: var(--fb-gray-700) !important;
+}
+
+/* Override cualquier amarillo en botones */
+.btn-warning,
+.button-warning,
+[class*="warning"] {
+    background-color: var(--fb-primary) !important;
+    color: white !important;
+}
+
+/* --- TABLA MÁS COMPACTA --- */
+.foodbook-order-list th,
+.foodbook-order-list td {
+    padding: 10px 8px !important;
+    font-size: 13px;
+}
+
+.foodbook-order-list th {
+    background: var(--fb-gray-50);
+    font-weight: 600;
+    color: var(--fb-gray-700);
+    border-bottom: 2px solid var(--fb-gray-200);
+}
+
+/* --- COPIED TOOLTIP --- */
+.fb-copied-tooltip {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--fb-gray-800);
+    color: white;
+    padding: 8px 16px;
+    border-radius: var(--fb-radius);
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 99999;
+    animation: fbTooltipFade 1.5s ease forwards;
+}
+
+@keyframes fbTooltipFade {
+    0% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+    15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+
+/* ============================================
+   23. AJUSTES FINALES DE INTERFAZ - FEBRERO 2026
+   ============================================ */
+
+/* --- 1. CALENDARIO DE SELECCIÓN DE FECHA --- */
+/* Diseño limpio y profesional del calendario */
+.ui-datepicker,
+.datepicker,
+.flatpickr-calendar,
+.daterangepicker {
+    background: white !important;
+    border: 1px solid var(--fb-gray-300) !important;
+    border-radius: var(--fb-radius-lg) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+    padding: 16px !important;
+    font-family: 'Inter', sans-serif !important;
+    min-width: 280px !important;
+    width: auto !important;
+    z-index: 9999 !important;
+}
+
+/* Header del calendario */
+.ui-datepicker-header,
+.datepicker-header,
+.flatpickr-months,
+.daterangepicker .calendar-table thead {
+    background: var(--fb-primary) !important;
+    border-radius: var(--fb-radius) !important;
+    padding: 12px !important;
+    margin-bottom: 12px !important;
+    border: none !important;
+}
+
+.ui-datepicker-title,
+.datepicker-title,
+.flatpickr-current-month,
+.daterangepicker .month {
+    color: white !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+/* Botones de navegación del calendario */
+.ui-datepicker-prev,
+.ui-datepicker-next,
+.datepicker-prev,
+.datepicker-next,
+.flatpickr-prev-month,
+.flatpickr-next-month {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 6px !important;
+    padding: 4px 8px !important;
+    cursor: pointer !important;
+}
+
+.ui-datepicker-prev:hover,
+.ui-datepicker-next:hover,
+.datepicker-prev:hover,
+.datepicker-next:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Días de la semana - MEJOR CONTRASTE */
+.ui-datepicker th,
+.datepicker-dow,
+.flatpickr-weekday,
+.daterangepicker .calendar-table th {
+    color: var(--fb-gray-900) !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    text-transform: uppercase !important;
+    padding: 8px 6px !important;
+    background: var(--fb-gray-100) !important;
+    border-bottom: 2px solid var(--fb-gray-200) !important;
+}
+
+/* Tabla del calendario - asegurar que se vean los 7 días */
+.ui-datepicker table,
+.datepicker table,
+.daterangepicker .calendar-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: separate !important;
+    border-spacing: 2px !important;
+}
+
+/* Días normales - MEJOR CONTRASTE */
+.ui-datepicker td,
+.datepicker-day,
+.flatpickr-day,
+.daterangepicker td {
+    padding: 2px !important;
+    text-align: center !important;
+}
+
+.ui-datepicker td a,
+.ui-datepicker td span,
+.datepicker-day,
+.flatpickr-day,
+.daterangepicker td.available {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    color: var(--fb-gray-900) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    border: 2px solid transparent !important;
+    background: white !important;
+    text-decoration: none !important;
+}
+
+.ui-datepicker td a:hover,
+.datepicker-day:hover,
+.flatpickr-day:hover,
+.daterangepicker td.available:hover {
+    background: var(--fb-gray-100) !important;
+    color: var(--fb-gray-900) !important;
+    border-color: var(--fb-gray-300) !important;
+}
+
+/* Día de hoy - MEJOR CONTRASTE */
+.ui-datepicker .ui-state-highlight,
+.ui-datepicker td.ui-datepicker-today a,
+.datepicker .today,
+.flatpickr-day.today,
+.daterangepicker td.today {
+    background: var(--fb-primary-100) !important;
+    color: var(--fb-primary-dark) !important;
+    font-weight: 700 !important;
+    border-color: var(--fb-primary-200) !important;
+}
+
+/* Día seleccionado - CÍRCULO AZUL TRANSPARENTE CON BUEN CONTRASTE */
+.ui-datepicker .ui-state-active,
+.ui-datepicker td.ui-datepicker-current-day a,
+.datepicker .active,
+.datepicker .selected,
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.daterangepicker td.active,
+.daterangepicker td.in-range {
+    background: rgba(37, 99, 235, 0.2) !important;
+    border: 2px solid var(--fb-primary) !important;
+    border-radius: 50% !important;
+    color: var(--fb-primary-dark) !important;
+    font-weight: 700 !important;
+}
+
+/* Día seleccionado hover - MÁS OSCURO */
+.ui-datepicker .ui-state-active:hover,
+.datepicker .active:hover,
+.flatpickr-day.selected:hover,
+.daterangepicker td.active:hover {
+    background: rgba(37, 99, 235, 0.35) !important;
+    border-color: var(--fb-primary-dark) !important;
+    color: var(--fb-primary-dark) !important;
+}
+
+/* Días deshabilitados - CONTRASTE CLARO */
+.ui-datepicker .ui-state-disabled,
+.ui-datepicker td.ui-datepicker-unselectable,
+.datepicker .disabled,
+.flatpickr-day.disabled,
+.daterangepicker td.disabled {
+    background: var(--fb-gray-50) !important;
+    color: var(--fb-gray-400) !important;
+    border-color: transparent !important;
+    cursor: not-allowed !important;
+    opacity: 0.5 !important;
+}
+
+/* Eliminar TODOS los elementos rojos del calendario */
+.ui-datepicker .ui-state-error,
+.ui-datepicker .ui-state-error-text,
+.datepicker .error,
+.datepicker .invalid,
+.calendar-error,
+.daterangepicker .off {
+    background: var(--fb-gray-50) !important;
+    color: var(--fb-gray-400) !important;
+    border-color: transparent !important;
+}
+
+/* Eliminar cualquier rojo del calendario */
+.ui-datepicker *[style*="red"],
+.ui-datepicker *[class*="red"],
+.datepicker *[style*="red"],
+.datepicker *[class*="red"],
+.flatpickr-calendar *[style*="red"],
+.flatpickr-calendar *[class*="red"],
+.daterangepicker *[style*="red"],
+.daterangepicker *[class*="red"] {
+    background-color: transparent !important;
+    color: var(--fb-gray-700) !important;
+    border-color: var(--fb-gray-200) !important;
+}
+
+/* Días de otros meses - CONTRASTE SUAVE */
+.ui-datepicker .ui-datepicker-other-month,
+.datepicker .old,
+.datepicker .new,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay,
+.daterangepicker td.off {
+    color: var(--fb-gray-400) !important;
+    opacity: 0.4 !important;
+}
+
+/* --- 2. DROPDOWNS - CHEVRON E INDICADORES --- */
+/* Agregar chevron a todos los dropdowns */
+select,
+.fbm-select,
+.custom-select,
+.form-select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 16px 16px !important;
+    padding-right: 40px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Chevron más visible en hover */
+select:hover,
+.fbm-select:hover,
+.custom-select:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    border-color: var(--fb-primary) !important;
+}
+
+/* Rotar chevron cuando está abierto (focus) */
+select:focus,
+.fbm-select:focus,
+.custom-select:focus,
+select[aria-expanded="true"],
+.fbm-select[aria-expanded="true"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='18 15 12 9 6 15'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    border-color: var(--fb-primary) !important;
+    box-shadow: 0 0 0 3px var(--fb-primary-100) !important;
+}
+
+/* Opción seleccionada en la lista desplegable */
+select option:checked,
+select option[selected] {
+    background: var(--fb-primary) !important;
+    color: white !important;
+    font-weight: 600 !important;
+}
+
+/* Indicador visual en opción activa */
+select option:checked::before {
+    content: '✓ ' !important;
+    font-weight: bold !important;
+    margin-right: 6px !important;
+}
+
+/* Para select2 y otros plugins de dropdown */
+.select2-container--open .select2-selection,
+.select2-container--focus .select2-selection {
+    border-color: var(--fb-primary) !important;
+    box-shadow: 0 0 0 3px var(--fb-primary-100) !important;
+}
+
+.select2-results__option--selected,
+.select2-results__option[aria-selected="true"] {
+    background: var(--fb-primary) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    position: relative !important;
+}
+
+.select2-results__option--selected::before,
+.select2-results__option[aria-selected="true"]::before {
+    content: '' !important;
+    display: inline-block !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin-right: 8px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    vertical-align: middle !important;
+}
+
+.select2-results__option--highlighted {
+    background: var(--fb-primary-50) !important;
+    color: var(--fb-primary) !important;
+}
+
+/* Chevron para select2 */
+.select2-container .select2-selection--single .select2-selection__arrow {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 16px 16px !important;
+}
+
+.select2-container .select2-selection--single .select2-selection__arrow b {
+    display: none !important;
+}
+
+.select2-container--open .select2-selection--single .select2-selection__arrow {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='18 15 12 9 6 15'%3E%3C/polyline%3E%3C/svg%3E") !important;
+}
+
+/* --- 3. MODAL DE DETALLES PEDIDO - AUMENTAR ANCHO 10% --- */
+.fb_modal_wrap .fb_modal_inner,
+.fbm-modal-container,
+.fb_popup_modal .fb_modal_inner {
+    max-width: 880px !important; /* Era 800px, ahora 880px = +10% */
+    width: 110% !important;
+}
+
+/* Ajustar en pantallas pequeñas */
+@media (max-width: 900px) {
+    .fb_modal_wrap .fb_modal_inner,
+    .fbm-modal-container {
+        max-width: 95% !important;
+        width: 95% !important;
+    }
+}
+
+/* --- 4. COPIADO DE NOMBRE DE CLIENTE --- */
+/* Hacer el nombre del cliente copiable (mismo diseño que email/teléfono) */
+.fbm-customer-name,
+.customer-name-copyable,
+.fbm-info-value.customer-name {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    padding: 4px 8px !important;
+    margin: -4px -8px !important;
+    border-radius: var(--fb-radius-sm) !important;
+    transition: all 0.2s ease !important;
+}
+
+.fbm-customer-name:hover,
+.customer-name-copyable:hover {
+    background: var(--fb-gray-100) !important;
+}
+
+/* Icono de copiar para nombre de cliente */
+.fbm-customer-name .fbm-copy-btn,
+.customer-name-copyable .copy-icon {
+    opacity: 0 !important;
+    transition: opacity 0.2s ease !important;
+    width: 28px !important;
+    height: 28px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--fb-gray-100) !important;
+    border: 1px solid var(--fb-gray-200) !important;
+    border-radius: var(--fb-radius-sm) !important;
+    color: var(--fb-gray-500) !important;
+    cursor: pointer !important;
+}
+
+.fbm-customer-name:hover .fbm-copy-btn,
+.customer-name-copyable:hover .copy-icon {
+    opacity: 1 !important;
+}
+
+.fbm-customer-name .fbm-copy-btn:hover,
+.customer-name-copyable .copy-icon:hover {
+    background: var(--fb-primary) !important;
+    border-color: var(--fb-primary) !important;
+    color: white !important;
+}
+
+/* Estado copiado */
+.fbm-customer-name.copied .fbm-copy-btn,
+.customer-name-copyable.copied .copy-icon {
+    opacity: 1 !important;
+    background: var(--fb-success-bg) !important;
+    border-color: var(--fb-success) !important;
+    color: var(--fb-success) !important;
+}
+
+/* Asegurar que el nombre del cliente tenga el mismo comportamiento que email/teléfono */
+.fbm-address-body strong,
+.customer-name-field {
+    position: relative !important;
+}
+
+/* Wrapper para nombre con botón de copiar */
+.fbm-name-wrapper {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    padding: 4px 8px !important;
+    margin: -4px -8px !important;
+    border-radius: var(--fb-radius-sm) !important;
+    transition: background 0.2s ease !important;
+}
+
+.fbm-name-wrapper:hover {
+    background: var(--fb-gray-100) !important;
+}
+
+.fbm-name-wrapper .fbm-copy-btn {
+    opacity: 0 !important;
+    transition: opacity 0.2s ease !important;
+}
+
+.fbm-name-wrapper:hover .fbm-copy-btn {
+    opacity: 1 !important;
+}
+
+.fbm-name-wrapper.copied .fbm-copy-btn {
+    opacity: 1 !important;
+    background: var(--fb-success-bg) !important;
+    border-color: var(--fb-success) !important;
+    color: var(--fb-success) !important;
+}

@@ -1,0 +1,21 @@
+div.fb-notice{
+    border-left-color: #FFA500;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+div.fb-notice p a,
+div.fb-notice p {
+    font-size:16px;
+    font-weight:600;
+}
+div.fb-notice p a.button-primary{
+    background-color:#FFA500 ;
+    text-decoration: none;
+    border: none;
+    font-size:16px;
+    font-weight:600;
+}
+
+div.fb-notice p a.button-primary:hover,
+div.fb-notice p a.button-primary:focus {
+	background-color: #311B92
+}
